@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapor Bulanan — Compare & Vote</title>
+<style>
+:root{--navy:#101a35;--blue:#4668f5;--cyan:#21c4d8;--bg:#f4f6fb;--ink:#17213b;--muted:#65708a;--line:#e1e7f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:radial-gradient(circle at 85% 20%,#354e91 0,#101a35 45%);color:white;padding:42px 20px 34px}
+.wrap{max-width:1180px;margin:auto}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9bdff0;font-weight:700}
+h1{font-size:clamp(28px,4vw,44px);margin:10px 0 12px;line-height:1.08}.intro{color:#d7def2;max-width:720px;line-height:1.6;font-size:15px}
+.credit{font-size:11px;color:#b5c0dc;margin-top:18px;opacity:.8}
+main{max-width:1180px;margin:28px auto;padding:0 18px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 16px}.section-head h2{margin:0;font-size:23px}.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}.report{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #15264b0b}
+.report-top{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.version{font-weight:800;font-size:18px}.tag{font-size:11px;background:#eef2ff;color:#435de1;padding:6px 9px;border-radius:99px;font-weight:700}
+.viewer{height:780px;background:#e8edf6}.viewer iframe{width:100%;height:100%;border:0}.viewer-note{padding:10px 15px;color:var(--muted);font-size:12px}
+.vote-area{margin-top:26px;background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 28px #15264b0b}
+.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.vote-btn{border:2px solid var(--line);background:white;padding:18px;border-radius:14px;text-align:left;cursor:pointer;transition:.2s;color:var(--ink)}
+.vote-btn:hover{border-color:var(--blue);transform:translateY(-2px)}.vote-btn strong{display:block;font-size:17px}.vote-btn span{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+.vote-btn.selected{border-color:var(--blue);background:#f1f4ff}
+.results{display:grid;gap:14px}.result-row{display:grid;grid-template-columns:100px 1fr 50px;align-items:center;gap:12px;font-size:13px;font-weight:700}.bar{height:12px;border-radius:20px;background:#edf0f7;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0%;border-radius:20px;transition:width .5s}
+.total{color:var(--muted);font-size:12px;margin-top:12px}.status{font-size:12px;color:var(--muted);margin-top:10px}
+.feedback{display:grid;grid-template-columns:1fr 1.5fr;gap:18px;margin:22px 0 50px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px}
+label{font-size:12px;font-weight:700;display:block;margin:12px 0 7px}input,select,textarea{width:100%;border:1px solid #dce2ee;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:130px;resize:vertical}
+.submit{margin-top:12px;border:0;border-radius:10px;padding:12px 17px;background:var(--navy);color:white;font-weight:700;cursor:pointer}.comments{display:grid;gap:10px;margin-top:15px}.comment{border:1px solid var(--line);border-radius:12px;padding:13px}.comment strong{font-size:13px}.comment p{font-size:13px;line-height:1.5;margin:7px 0 0}.comment small{color:var(--muted)}
+footer{text-align:center;color:#7c879f;font-size:11px;padding:24px}
+@media(max-width:800px){.compare,.vote-grid,.feedback{grid-template-columns:1fr}.viewer{height:620px}.section-head{display:block}.result-row{grid-template-columns:85px 1fr 38px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Feedback & Review • Monthly Report</div>
+<h1>Rapor Bulanan:<br>Versi mana yang lebih baik?</h1>
+<div class="intro">Dua rancangan rapor bulanan ini sedang dikembangkan untuk menyajikan perkembangan akademik dan kehadiran siswa dengan cara yang lebih informatif. Silakan lihat kedua versi, lalu pilih desain yang menurut Anda paling jelas, menarik, dan bermanfaat bagi orang tua.</div>
+<div class="credit">Konsep dan pengembangan rapor bulanan oleh Kak Nisa</div>
+</div></header>
+<main>
+<div class="section-head"><div><h2>Compare the designs</h2><div class="sub">Lihat isi rapor langsung di halaman ini. Gunakan scroll di dalam preview untuk melihat semua halaman.</div></div></div>
+<div class="compare">
+<section class="report"><div class="report-top"><div class="version">Versi 1 <div class="sub">Full Versi 2 Baru</div></div><span class="tag">DESIGN A</span></div><div class="viewer"><iframe src="Full%20Versi%202%20Baru.pdf" title="Preview Rapor Versi 1"></iframe></div><div class="viewer-note">Preview dokumen • 3 halaman</div></section>
+<section class="report"><div class="report-top"><div class="version">Versi 2 <div class="sub">Full Versi 3 Baru</div></div><span class="tag">DESIGN B</span></div><div class="viewer"><iframe src="Full%20Versi%203%20Baru.pdf" title="Preview Rapor Versi 2"></iframe></div><div class="viewer-note">Preview dokumen • 3 halaman</div></section>
+</div>
+<section class="vote-area">
+<div class="section-head"><div><h2>🗳️ Pilih desain favoritmu</h2><div class="sub">Polling wajib — pilih satu versi yang menurutmu paling baik secara keseluruhan.</div></div></div>
+<div class="vote-grid"><button class="vote-btn" id="vote1" onclick="vote(1)"><strong>Vote Versi 1</strong><span>Full Versi 2 Baru</span></button><button class="vote-btn" id="vote2" onclick="vote(2)"><strong>Vote Versi 2</strong><span>Full Versi 3 Baru</span></button></div>
+<div class="results">
+<div class="result-row"><span>Versi 1</span><div class="bar"><div class="fill" id="bar1"></div></div><span id="count1">0</span></div>
+<div class="result-row"><span>Versi 2</span><div class="bar"><div class="fill" id="bar2"></div></div><span id="count2">0</span></div>
+</div><div class="total" id="total">Total vote: 0</div><div class="status" id="voteStatus">Pilih versi untuk memberikan suara. Hasil akan diperbarui secara berkala.</div>
+</section>
+<div class="feedback">
+<section class="card"><h2 style="margin-top:0">💬 Masukan (opsional)</h2><div class="sub">Ada bagian yang perlu diperbaiki, ditambahkan, atau dibuat lebih mudah dipahami? Tulis saranmu di sini.</div>
+<form id="commentForm"><label for="name">Nama</label><input id="name" required maxlength="80" placeholder="Nama kamu">
+<label for="version">Masukan untuk</label><select id="version"><option value="Keduanya">Keduanya</option><option value="Versi 1">Versi 1</option><option value="Versi 2">Versi 2</option></select>
+<label for="message">Komentar atau saran</label><textarea id="message" required maxlength="1500" placeholder="Tuliskan masukan yang ingin disampaikan..."></textarea><button class="submit" type="submit">Kirim masukan</button><div class="status" id="commentStatus"></div></form></section>
+<section class="card"><h2 style="margin-top:0">Community feedback</h2><div class="sub">Komentar yang masuk akan ditampilkan di sini setelah terhubung ke Google Sheets.</div><div class="comments" id="comments"><div class="comment"><small>Belum ada komentar yang ditampilkan.</small></div></div></section>
+</div>
+</main><footer>Rapor Bulanan • Draft untuk evaluasi dan pengembangan</footer>
+<script>
+/* Tempel URL Web App Google Apps Script di bawah setelah deploy. */
+const API_URL = "https://script.google.com/macros/s/AKfycbwo_YAahIrI_yy3NjjxTL8dU9vZgyUxE8ByQFTevHl87R8zVOt7AZQjFpNXhviP_5r4_Q/exec";
+let totals={v1:0,v2:0},comments=[];
+function render(){let n=totals.v1+totals.v2;document.getElementById('count1').textContent=totals.v1;document.getElementById('count2').textContent=totals.v2;document.getElementById('total').textContent='Total vote: '+n;document.getElementById('bar1').style.width=(n?totals.v1/n*100:0)+'%';document.getElementById('bar2').style.width=(n?totals.v2/n*100:0)+'%';}
+function loadData(){if(!API_URL.startsWith('https://script.google.com/'))return;let s=document.createElement('script');s.src=API_URL+'?callback=receiveData&ts='+Date.now();document.body.appendChild(s);}
+function receiveData(data){if(data&&data.votes){totals=data.votes;render()}if(data&&data.comments){comments=data.comments;renderComments()}}
+function vote(v){if(!API_URL.startsWith('https://script.google.com/')){document.getElementById('voteStatus').textContent='Polling belum aktif. Hubungkan URL Apps Script untuk menyimpan vote secara online.';return}
+let key='monthlyReportVote';if(localStorage.getItem(key)){document.getElementById('voteStatus').textContent='Terima kasih! Browser ini sudah pernah memberikan vote. Vote tersimpan satu kali per browser.';return}
+localStorage.setItem(key,String(v));document.getElementById('vote1').classList.toggle('selected',v===1);document.getElementById('vote2').classList.toggle('selected',v===2);document.getElementById('voteStatus').textContent='Vote dikirim. Terima kasih sudah ikut memilih!';
+let f=document.createElement('form');f.method='POST';f.action=API_URL;f.target='hidden_frame';[['action','vote'],['version',String(v)]].forEach(([k,val])=>{let i=document.createElement('input');i.name=k;i.value=val;f.appendChild(i)});document.body.appendChild(f);f.submit();f.remove();setTimeout(loadData,1500)}
+document.getElementById('commentForm').addEventListener('submit',e=>{e.preventDefault();if(!API_URL.startsWith('https://script.google.com/')){document.getElementById('commentStatus').textContent='Komentar belum bisa dikirim. Hubungkan URL Apps Script terlebih dahulu.';return}
+let data={action:'comment',name:document.getElementById('name').value.trim(),version:document.getElementById('version').value,message:document.getElementById('message').value.trim()};
+let f=document.createElement('form');f.method='POST';f.action=API_URL;f.target='hidden_frame';Object.entries(data).forEach(([k,val])=>{let i=document.createElement('input');i.name=k;i.value=val;f.appendChild(i)});document.body.appendChild(f);f.submit();f.remove();document.getElementById('commentStatus').textContent='Masukan dikirim. Terima kasih!';document.getElementById('message').value='';setTimeout(loadData,1500)});
+function renderComments(){let el=document.getElementById('comments');el.innerHTML='';comments.slice(0,30).forEach(c=>{let d=document.createElement('div');d.className='comment';let h=document.createElement('strong');h.textContent=c.name+' · '+c.version;let p=document.createElement('p');p.textContent=c.message;let sm=document.createElement('small');sm.textContent=c.date||'';d.append(h,sm,p);el.appendChild(d)});if(!comments.length)el.innerHTML='<div class="comment"><small>Belum ada komentar.</small></div>'}
+let iframe=document.createElement('iframe');iframe.name='hidden_frame';iframe.style.display='none';document.body.appendChild(iframe);
+loadData();setInterval(loadData,15000);
+</script>
+</body></html>
