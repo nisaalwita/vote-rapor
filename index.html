@@ -10,9 +10,9 @@ header{background:radial-gradient(circle at 85% 20%,#354e91 0,#101a35 45%);color
 .wrap{max-width:1180px;margin:auto}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9bdff0;font-weight:700}
 h1{font-size:clamp(28px,4vw,44px);margin:10px 0 12px;line-height:1.08}.intro{color:#d7def2;max-width:720px;line-height:1.6;font-size:15px}
 .credit{font-size:11px;color:#b5c0dc;margin-top:18px;opacity:.8}
-main{max-width:1180px;margin:28px auto;padding:0 18px}
+main{max-width:1600px;margin:28px auto;padding:0 24px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 16px}.section-head h2{margin:0;font-size:23px}.sub{color:var(--muted);font-size:13px;margin-top:5px}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}.report{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #15264b0b}
+.compare{display:block}.report{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #15264b0b}
 .report-top{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
 .version{font-weight:800;font-size:18px}.tag{font-size:11px;background:#eef2ff;color:#435de1;padding:6px 9px;border-radius:99px;font-weight:700}
 .viewer{background:#111827;padding:16px 14px 20px;min-height:760px;display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -26,7 +26,7 @@ main{max-width:1180px;margin:28px auto;padding:0 18px}
 .viewer-note a{color:#4668f5;font-weight:700;text-decoration:none}
 .pdf-loading{color:#dbeafe;font-size:13px;padding:35px;text-align:center}
 .vote-area{margin-top:26px;background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 28px #15264b0b}
-.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.vote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
 .vote-btn{border:2px solid var(--line);background:white;padding:18px;border-radius:14px;text-align:left;cursor:pointer;transition:.2s;color:var(--ink)}
 .vote-btn:hover{border-color:var(--blue);transform:translateY(-2px)}.vote-btn strong{display:block;font-size:17px}.vote-btn span{display:block;font-size:12px;color:var(--muted);margin-top:5px}
 .vote-btn.selected{border-color:var(--blue);background:#f1f4ff}
@@ -37,48 +37,84 @@ label{font-size:12px;font-weight:700;display:block;margin:12px 0 7px}input,selec
 .submit{margin-top:12px;border:0;border-radius:10px;padding:12px 17px;background:var(--navy);color:white;font-weight:700;cursor:pointer}.comments{display:grid;gap:10px;margin-top:15px}.comment{border:1px solid var(--line);border-radius:12px;padding:13px}.comment strong{font-size:13px}.comment p{font-size:13px;line-height:1.5;margin:7px 0 0}.comment small{color:var(--muted)}
 footer{text-align:center;color:#7c879f;font-size:11px;padding:24px}
 @media(max-width:800px){.compare,.vote-grid,.feedback{grid-template-columns:1fr}.viewer{height:620px}.section-head{display:block}.result-row{grid-template-columns:85px 1fr 38px}}
+
+
+/* Responsive comparison: three PDF previews in one row on laptop/desktop */
+.reports-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  align-items:start;
+}
+.reports-grid .report{min-width:0;margin:0;width:100%;}
+.reports-grid .report-top{padding:16px 14px;}
+.reports-grid .version{font-size:17px;}
+.reports-grid .sub{font-size:12px;}
+.reports-grid .tag{font-size:10px;padding:7px 9px;}
+.reports-grid .viewer{padding:10px 8px 12px;min-height:0;}
+.reports-grid .pdf-toolbar{gap:6px;padding:9px;}
+.reports-grid .pdf-toolbar button{font-size:12px;padding:7px 9px;}
+.reports-grid .pdf-toolbar .page-label{font-size:12px;min-width:60px;}
+.reports-grid .pdf-stage{max-height:720px;padding:8px;overflow-x:hidden;}
+.reports-grid .viewer-note{padding:10px;font-size:11px;flex-wrap:wrap;}
+@media(max-width:900px){
+  .reports-grid{grid-template-columns:1fr;gap:22px;}
+  .reports-grid .report-top{padding:18px 20px;}
+  .reports-grid .version{font-size:20px;}
+  .reports-grid .viewer{padding:14px 12px 16px;min-height:0;}
+  .reports-grid .pdf-toolbar{gap:8px;padding:10px;}
+  .reports-grid .pdf-toolbar button{font-size:13px;padding:7px 10px;}
+  .reports-grid .pdf-toolbar .page-label{font-size:12px;min-width:65px;}
+  .reports-grid .pdf-stage{max-height:700px;padding:10px;}
+  .reports-grid .viewer-note{padding:12px 15px;font-size:12px;}
+}
+
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <div class="eyebrow">Feedback & Review • Monthly Report</div>
 <h1>Rapor Bulanan:<br>Versi mana yang lebih baik?</h1>
-<div class="intro">Dua rancangan rapor bulanan ini sedang dikembangkan untuk menyajikan perkembangan akademik dan kehadiran siswa dengan cara yang lebih informatif. Silakan lihat kedua versi, lalu pilih desain yang menurut Anda paling jelas, menarik, dan bermanfaat bagi orang tua.</div>
+<div class="intro">Tiga rancangan rapor bulanan ini sedang dikembangkan untuk menyajikan perkembangan akademik dan kehadiran siswa dengan cara yang lebih informatif. Silakan lihat ketiga versi, lalu pilih desain yang menurut Anda paling jelas, menarik, dan bermanfaat bagi orang tua.</div>
 <div class="credit">Konsep dan pengembangan rapor bulanan oleh Kak Nisa</div>
 </div></header>
 <main>
 <div class="section-head"><div><h2>Compare the designs</h2><div class="sub">Preview dibuat lebih besar dan bersih. Navigasikan halaman, perbesar, atau buka PDF penuh jika ingin membaca detail.</div></div></div>
 <div class="compare">
+<div class="reports-grid">
 <section class="report"><div class="report-top"><div class="version">Versi 1 <div class="sub">Full Versi 2 Baru</div></div><span class="tag">DESIGN A</span></div><div class="viewer" id="viewer1"><div class="pdf-toolbar"><button onclick="pdfPage('pdf1',-1)">‹ Sebelumnya</button><span class="page-label" id="pdf1-page">Hal. 1 / —</span><button onclick="pdfPage('pdf1',1)">Berikutnya ›</button><button onclick="pdfZoom('pdf1',-0.15)">−</button><button onclick="pdfZoom('pdf1',0.15)">+</button><button onclick="pdfFit('pdf1')">Fit halaman</button></div><div class="pdf-stage"><div class="pdf-loading" id="pdf1-loading">Memuat preview PDF…</div><canvas id="pdf1-canvas" hidden></canvas></div></div><div class="viewer-note"><span>Dokumen 3 halaman • Preview interaktif</span><a href="Full%20Versi%202%20Baru.pdf" target="_blank">Buka PDF penuh ↗</a></div></section>
 <section class="report"><div class="report-top"><div class="version">Versi 2 <div class="sub">Full Versi 3 Baru</div></div><span class="tag">DESIGN B</span></div><div class="viewer" id="viewer2"><div class="pdf-toolbar"><button onclick="pdfPage('pdf2',-1)">‹ Sebelumnya</button><span class="page-label" id="pdf2-page">Hal. 1 / —</span><button onclick="pdfPage('pdf2',1)">Berikutnya ›</button><button onclick="pdfZoom('pdf2',-0.15)">−</button><button onclick="pdfZoom('pdf2',0.15)">+</button><button onclick="pdfFit('pdf2')">Fit halaman</button></div><div class="pdf-stage"><div class="pdf-loading" id="pdf2-loading">Memuat preview PDF…</div><canvas id="pdf2-canvas" hidden></canvas></div></div><div class="viewer-note"><span>Dokumen 3 halaman • Preview interaktif</span><a href="Full%20Versi%203%20Baru.pdf" target="_blank">Buka PDF penuh ↗</a></div></section>
+<section class="report"><div class="report-top"><div class="version">Versi 3 <div class="sub">Full Versi 4 Baru</div></div><span class="tag">DESIGN C</span></div><div class="viewer" id="viewer3"><div class="pdf-toolbar"><button onclick="pdfPage('pdf3',-1)">‹ Sebelumnya</button><span class="page-label" id="pdf3-page">Hal. 1 / —</span><button onclick="pdfPage('pdf3',1)">Berikutnya ›</button><button onclick="pdfZoom('pdf3',-0.15)">−</button><button onclick="pdfZoom('pdf3',0.15)">+</button><button onclick="pdfFit('pdf3')">Fit halaman</button></div><div class="pdf-stage"><div class="pdf-loading" id="pdf3-loading">Memuat preview PDF…</div><canvas id="pdf3-canvas" hidden></canvas></div></div><div class="viewer-note"><span>PDF versi terbaru • Preview interaktif</span><a href="Full%20Versi%204%20Baru.pdf" target="_blank">Buka PDF penuh ↗</a></div></section>
+</div>
 </div>
 <section class="vote-area">
-<div class="section-head"><div><h2>🗳️ Pilih desain favoritmu</h2><div class="sub">Polling wajib — pilih satu versi yang menurutmu paling baik secara keseluruhan.</div></div></div>
-<div class="vote-grid"><button class="vote-btn" id="vote1" onclick="vote(1)"><strong>Vote Versi 1</strong><span>Full Versi 2 Baru</span></button><button class="vote-btn" id="vote2" onclick="vote(2)"><strong>Vote Versi 2</strong><span>Full Versi 3 Baru</span></button></div>
+<div class="section-head"><div><h2>🗳️ Kira kira desain mana yang bagus??? 🤔 </h2><div class="sub">Polling wajib pilih satu versi yang menurutmu paling baik secara keseluruhan.</div></div></div>
+<div class="vote-grid"><button class="vote-btn" id="vote1" onclick="vote(1)"><strong>Vote Versi 1</strong><span>Full Versi 2 Baru</span></button><button class="vote-btn" id="vote2" onclick="vote(2)"><strong>Vote Versi 2</strong><span>Full Versi 3 Baru</span></button><button class="vote-btn" id="vote3" onclick="vote(3)"><strong>Vote Versi 3</strong><span>Full Versi 4 Baru</span></button></div>
 <div class="results">
 <div class="result-row"><span>Versi 1</span><div class="bar"><div class="fill" id="bar1"></div></div><span id="count1">0</span></div>
 <div class="result-row"><span>Versi 2</span><div class="bar"><div class="fill" id="bar2"></div></div><span id="count2">0</span></div>
+<div class="result-row"><span>Versi 3</span><div class="bar"><div class="fill" id="bar3"></div></div><span id="count3">0</span></div>
 </div><div class="total" id="total">Total vote: 0</div><div class="status" id="voteStatus">Pilih versi untuk memberikan suara. Hasil akan diperbarui secara berkala.</div>
 </section>
 <div class="feedback">
-<section class="card"><h2 style="margin-top:0">💬 Masukan (opsional)</h2><div class="sub">Ada bagian yang perlu diperbaiki, ditambahkan, atau dibuat lebih mudah dipahami? Tulis saranmu di sini.</div>
+<section class="card"><h2 style="margin-top:0">💬 Masukan (ini opsional yaaa 😁)</h2><div class="sub">Ada bagian yang perlu diperbaiki, ditambahkan, atau dibuat lebih mudah dipahami? Tulis saran di sini yaaa.</div>
 <form id="commentForm"><label for="name">Nama</label><input id="name" required maxlength="80" placeholder="Nama kamu">
-<label for="version">Masukan untuk</label><select id="version"><option value="Keduanya">Keduanya</option><option value="Versi 1">Versi 1</option><option value="Versi 2">Versi 2</option></select>
+<label for="version">Masukan untuk</label><select id="version"><option value="Keduanya">Keduanya</option><option value="Versi 1">Versi 1</option><option value="Versi 2">Versi 2</option><option value="Versi 3">Versi 3</option></select>
 <label for="message">Komentar atau saran</label><textarea id="message" required maxlength="1500" placeholder="Tuliskan masukan yang ingin disampaikan..."></textarea><button class="submit" type="submit">Kirim masukan</button><div class="status" id="commentStatus"></div></form></section>
-<section class="card"><h2 style="margin-top:0">Community feedback</h2><div class="sub">Komentar yang masuk akan ditampilkan di sini setelah terhubung ke Google Sheets.</div><div class="comments" id="comments"><div class="comment"><small>Belum ada komentar yang ditampilkan.</small></div></div></section>
+<section class="card"><h2 style="margin-top:0">👀 Spill the Feedback! </h2><div class="sub">Komentar yang masuk akan ditampilkan di sini setelah terhubung ke Google Sheets.</div><div class="comments" id="comments"><div class="comment"><small>Belum ada komentar yang ditampilkan.</small></div></div></section>
 </div>
 </main><footer>Rapor Bulanan • Draft untuk evaluasi dan pengembangan</footer>
 <script>
 /* Tempel URL Web App Google Apps Script di bawah setelah deploy. */
 const API_URL = "https://script.google.com/macros/s/AKfycbwo_YAahIrI_yy3NjjxTL8dU9vZgyUxE8ByQFTevHl87R8zVOt7AZQjFpNXhviP_5r4_Q/exec";
-let totals={v1:0,v2:0},comments=[];
+let totals={v1:0,v2:0,v3:0},comments=[];
 /* PDF.js: merender halaman PDF secara langsung agar tampil lebih rapi daripada toolbar browser bawaan. */
-const pdfDocs={},pdfStates={pdf1:{file:'Full Versi 2 Baru.pdf',page:1,scale:1.15},pdf2:{file:'Full Versi 3 Baru.pdf',page:1,scale:1.15}};
+const pdfDocs={},pdfStates={pdf1:{file:'Full Versi 2 Baru.pdf',page:1,scale:1},pdf2:{file:'Full Versi 3 Baru.pdf',page:1,scale:1},pdf3:{file:'Full Versi 4 Baru.pdf',page:1,scale:1}};
 async function initPDFs(){
  try{
   const pdfjs=await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs');
   pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
-  for(const id of ['pdf1','pdf2']){pdfDocs[id]=await pdfjs.getDocument(pdfStates[id].file).promise;await drawPDF(id);}
+  for(const id of ['pdf1','pdf2','pdf3']){pdfDocs[id]=await pdfjs.getDocument(pdfStates[id].file).promise;await drawPDF(id);}
  }catch(e){document.querySelectorAll('.pdf-loading').forEach(x=>x.textContent='Preview tidak berhasil dimuat. Gunakan tautan “Buka PDF penuh” di bawah.');}
 }
 async function drawPDF(id){
@@ -93,12 +129,12 @@ function pdfPage(id,step){if(!pdfDocs[id])return;let s=pdfStates[id];s.page=Math
 function pdfZoom(id,step){if(!pdfDocs[id])return;let s=pdfStates[id];s.scale=Math.max(.65,Math.min(2.2,s.scale+step));drawPDF(id);}
 function pdfFit(id){if(!pdfDocs[id])return;pdfStates[id].scale=1;drawPDF(id);}
 window.addEventListener('resize',()=>{Object.keys(pdfDocs).forEach(drawPDF);});
-function render(){let n=totals.v1+totals.v2;document.getElementById('count1').textContent=totals.v1;document.getElementById('count2').textContent=totals.v2;document.getElementById('total').textContent='Total vote: '+n;document.getElementById('bar1').style.width=(n?totals.v1/n*100:0)+'%';document.getElementById('bar2').style.width=(n?totals.v2/n*100:0)+'%';}
+function render(){let n=Number(totals.v1||0)+Number(totals.v2||0)+Number(totals.v3||0);[1,2,3].forEach(i=>{let c=Number(totals['v'+i]||0);document.getElementById('count'+i).textContent=c;document.getElementById('bar'+i).style.width=(n?c/n*100:0)+'%'});document.getElementById('total').textContent='Total vote: '+n;}
 function loadData(){if(!API_URL.startsWith('https://script.google.com/'))return;let s=document.createElement('script');s.src=API_URL+'?callback=receiveData&ts='+Date.now();document.body.appendChild(s);}
 function receiveData(data){if(data&&data.votes){totals=data.votes;render()}if(data&&data.comments){comments=data.comments;renderComments()}}
 function vote(v){if(!API_URL.startsWith('https://script.google.com/')){document.getElementById('voteStatus').textContent='Polling belum aktif. Hubungkan URL Apps Script untuk menyimpan vote secara online.';return}
 let key='monthlyReportVote';if(localStorage.getItem(key)){document.getElementById('voteStatus').textContent='Terima kasih! Browser ini sudah pernah memberikan vote. Vote tersimpan satu kali per browser.';return}
-localStorage.setItem(key,String(v));document.getElementById('vote1').classList.toggle('selected',v===1);document.getElementById('vote2').classList.toggle('selected',v===2);document.getElementById('voteStatus').textContent='Vote dikirim. Terima kasih sudah ikut memilih!';
+localStorage.setItem(key,String(v));document.getElementById('vote1').classList.toggle('selected',v===1);document.getElementById('vote2').classList.toggle('selected',v===2);document.getElementById('vote3').classList.toggle('selected',v===3);document.getElementById('voteStatus').textContent='Vote dikirim. Terima kasih sudah ikut memilih!';
 let f=document.createElement('form');f.method='POST';f.action=API_URL;f.target='hidden_frame';[['action','vote'],['version',String(v)]].forEach(([k,val])=>{let i=document.createElement('input');i.name=k;i.value=val;f.appendChild(i)});document.body.appendChild(f);f.submit();f.remove();setTimeout(loadData,1500)}
 document.getElementById('commentForm').addEventListener('submit',e=>{e.preventDefault();if(!API_URL.startsWith('https://script.google.com/')){document.getElementById('commentStatus').textContent='Komentar belum bisa dikirim. Hubungkan URL Apps Script terlebih dahulu.';return}
 let data={action:'comment',name:document.getElementById('name').value.trim(),version:document.getElementById('version').value,message:document.getElementById('message').value.trim()};
