@@ -101,7 +101,7 @@ footer{text-align:center;color:#7c879f;font-size:11px;padding:24px}
 <form id="commentForm"><label for="name">Nama</label><input id="name" required maxlength="80" placeholder="Nama kamu">
 <label for="version">Masukan untuk</label><select id="version"><option value="Ketiganya">Ketiganya</option><option value="Versi 1">Versi 1</option><option value="Versi 2">Versi 2</option><option value="Versi 3">Versi 3</option></select>
 <label for="message">Komentar atau saran</label><textarea id="message" required maxlength="1500" placeholder="Tuliskan masukan yang ingin disampaikan..."></textarea><button class="submit" type="submit">Kirim masukan</button><div class="status" id="commentStatus"></div></form></section>
-<section class="card"><h2 style="margin-top:0">👀 Spill the Feedback! </h2><div class="sub">Komentar yang masuk akan ditampilkan di sini setelah terhubung ke Google Sheets.</div><div class="comments" id="comments"><div class="comment"><small>Belum ada komentar yang ditampilkan.</small></div></div></section>
+<section class="card"><h2 style="margin-top:0">👀 Spill the Feedback! </h2><div class="sub">Komentar yang masuk bakal muncul di sini otomatis setelah tersimpan di Google Sheets. Spill your thoughts! 💬</div><div class="comments" id="comments"><div class="comment"><small>Belum ada komentar yang ditampilkan.</small></div></div></section>
 </div>
 </main><footer>Rapor Bulanan • Draft untuk evaluasi dan pengembangan</footer>
 <script>
@@ -138,9 +138,9 @@ localStorage.setItem(key,String(v));document.getElementById('vote1').classList.t
 let f=document.createElement('form');f.method='POST';f.action=API_URL;f.target='hidden_frame';[['action','vote'],['version',String(v)]].forEach(([k,val])=>{let i=document.createElement('input');i.name=k;i.value=val;f.appendChild(i)});document.body.appendChild(f);f.submit();f.remove();setTimeout(loadData,1500)}
 document.getElementById('commentForm').addEventListener('submit',e=>{e.preventDefault();if(!API_URL.startsWith('https://script.google.com/')){document.getElementById('commentStatus').textContent='Komentar belum bisa dikirim. Hubungkan URL Apps Script terlebih dahulu.';return}
 let data={action:'comment',name:document.getElementById('name').value.trim(),version:document.getElementById('version').value,message:document.getElementById('message').value.trim()};
-let f=document.createElement('form');f.method='POST';f.action=API_URL;f.target='hidden_frame';Object.entries(data).forEach(([k,val])=>{let i=document.createElement('input');i.name=k;i.value=val;f.appendChild(i)});document.body.appendChild(f);f.submit();f.remove();document.getElementById('commentStatus').textContent='Masukan dikirim. Terima kasih!';document.getElementById('message').value='';setTimeout(loadData,1500)});
+let f=document.createElement('form');f.method='POST';f.action=API_URL;f.target='hidden_frame';Object.entries(data).forEach(([k,val])=>{let i=document.createElement('input');i.name=k;i.value=val;f.appendChild(i)});document.body.appendChild(f);f.submit();f.remove();document.getElementById('commentStatus').textContent='Masukan terkirim! Lagi refresh Spill the Feedback…';document.getElementById('message').value='';setTimeout(loadData,2500);setTimeout(()=>{document.getElementById('commentStatus').textContent='Makasih! Kalau koneksi lancar, masukanmu akan muncul di Spill the Feedback.'},4500)});
 function renderComments(){let el=document.getElementById('comments');el.innerHTML='';comments.slice(0,30).forEach(c=>{let d=document.createElement('div');d.className='comment';let h=document.createElement('strong');h.textContent=c.name+' · '+c.version;let p=document.createElement('p');p.textContent=c.message;let sm=document.createElement('small');sm.textContent=c.date||'';d.append(h,sm,p);el.appendChild(d)});if(!comments.length)el.innerHTML='<div class="comment"><small>Belum ada komentar.</small></div>'}
 let iframe=document.createElement('iframe');iframe.name='hidden_frame';iframe.style.display='none';document.body.appendChild(iframe);
-initPDFs();loadData();setInterval(loadData,15000);
+initPDFs();loadData();setInterval(loadData,5000);
 </script>
 </body></html>
